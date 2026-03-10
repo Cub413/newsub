@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      margin: 0;
+      background: transparent;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: 'Press Start 2P', cursive;
+    }
+    
+    #alert {
+      font-size: 40px;
+      color: #00ff00;
+      opacity: 0;
+      transform: scale(0.5);
+      text-shadow:
+        3px 3px 0 black,
+        -3px 3px 0 black,
+        3px -3px 0 black,
+        -3px -3px 0 black;
+      transition: all 0.4s;
+    }
+    
+    .show {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+    
+    .hide {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+  </style>
+</head>
+
+<body>
+  
+  <div id="alert">+1 SUB</div>
+  
+  <script>
+    const channel = "UC8ZeH9sYYbrnhlBZZ56c3Pg";
+    const alertBox = document.getElementById("alert");
+    
+    let lastSubs = 0;
+    
+    async function checkSubs() {
+      
+      try {
+        
+        const res = await fetch("https://mixerno.space/api/youtube-channel-counter/user/" + channel);
+        const data = await res.json();
+        
+        let subs = data.counts[0].count;
+        
+        if (lastSubs !== 0 && subs > lastSubs) {
+          
+          let diff = subs - lastSubs;
+          
+          alertBox.textContent = "+" + diff + " SUB";
+          
+          alertBox.classList.remove("hide");
+          alertBox.classList.add("show");
+          
+          setTimeout(() => {
+            alertBox.classList.remove("show");
+            alertBox.classList.add("hide");
+          }, 3000);
+          
+        }
+        
+        lastSubs = subs;
+        
+      } catch (e) {
+        console.log("error");
+      }
+      
+    }
+    
+    checkSubs();
+    setInterval(checkSubs, 5000);
+  </script>
+  
+</body>
+
+</html>
